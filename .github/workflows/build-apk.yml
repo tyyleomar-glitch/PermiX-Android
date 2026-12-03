@@ -22,21 +22,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Preparar Android
-        uses: android-actions/setup-android@v3
-
       - name: Extraer proyecto
         run: |
           unzip -q PermiX_Android_V1.2_Proyecto_Movil.zip -d extraido
           PROJECT_DIR=$(dirname "$(find extraido -name settings.gradle -print -quit)")
-          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Construir APK
+      - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Compilar
+      - name: Compilar APK
         run: gradle -p "$PROJECT_DIR" :app:assembleDebug
 
       - name: Guardar APK

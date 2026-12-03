@@ -28,6 +28,45 @@ jobs:
           PROJECT_DIR=$(dirname "$(find extraido -name settings.gradle -print -quit)")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      - name: Corregir compatibilidad Java y Kotlin
+        run: |
+          python3 - <<'PY'
+          import os, re
+          path = os.path.join(os.environ["PROJECT_DIR"], "app", "build.gradle")
+          with open(path, encoding="utf-8") as f:
+              s = f.read()
+
+          s = s.replace("JavaVersion.VERSION_1_8", "JavaVersion.VERSION_17")
+          s = s.replace("VERSION_1_8", "VERSION_17")
+          s = re.sub(r'jvmTarget\s*=\s*["\'](?:1\.8|8)["\']',
+                     "jvmTarget = '17'", s)
+
+          if "compileOptions" not in s:
+              s = re.sub(
+                  r'android\s*\{',
+                  """android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }""",
+                  s, count=1
+              )
+
+          if "kotlinOptions" not in s:
+              s = re.sub(
+                  r'android\s*\{',
+                  """android {
+              kotlinOptions {
+                  jvmTarget = '17'
+              }""",
+                  s, count=1
+              )
+
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(s)
+          print("Compatibilidad Java/Kotlin configurada en 17")
+          PY
+
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:

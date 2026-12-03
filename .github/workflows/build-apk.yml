@@ -1,0 +1,47 @@
+
+name: Construir APK PermiX
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PermiX_Android_V1.2_Proyecto_Movil.zip'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar Android
+        uses: android-actions/setup-android@v3
+
+      - name: Extraer proyecto
+        run: |
+          unzip -q PermiX_Android_V1.2_Proyecto_Movil.zip -d extraido
+          PROJECT_DIR=$(dirname "$(find extraido -name settings.gradle -print -quit)")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+
+      - name: Construir APK
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Compilar
+        run: gradle -p "$PROJECT_DIR" :app:assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PermiX-APK
+          path: extraido/**/app/build/outputs/apk/debug/*.apk
+          

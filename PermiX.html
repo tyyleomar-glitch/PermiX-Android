@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>PermiX V1.1</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a2e;--panel2:#16223a;--line:#263653;--txt:#f2f6ff;--muted:#91a2c2;--blue:#4ca8ff;--violet:#9272ff;--cyan:#57e1e8;--green:#53d6a0;--amber:#ffca72;--red:#ff778e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#26346a 0,transparent 34%),radial-gradient(circle at 0 40%,#10264b 0,transparent 28%),var(--bg);color:var(--txt);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-width:520px;margin:auto;min-height:100vh;padding:0 16px 100px}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#080d1bdc;backdrop-filter:blur(18px);z-index:5;border-bottom:1px solid #26365380}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.4px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(140deg,var(--blue),var(--violet));display:grid;place-items:center;box-shadow:0 6px 25px #6a8aff55;font-size:20px}.version{font-size:10px;color:var(--cyan);border:1px solid #57e1e855;padding:4px 7px;border-radius:20px}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{padding:25px 0 18px}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1.8px;text-transform:uppercase;font-weight:800}.hero h1{font-size:29px;line-height:1.12;margin:9px 0}.hero p,.muted{color:var(--muted);line-height:1.5;font-size:13px}
+.card{background:linear-gradient(145deg,#172541eF,#10192ceF);border:1px solid var(--line);border-radius:20px;padding:16px;margin:13px 0;box-shadow:0 12px 35px #0002}.card h3{margin:0 0 8px;font-size:15px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0d172a;border:1px solid #243553;border-radius:16px;padding:14px}.stat b{display:block;font-size:25px;margin:4px 0}.stat span{font-size:11px;color:var(--muted)}
+.btn{padding:13px 16px;border-radius:13px;font-weight:750;background:linear-gradient(110deg,#348fe9,#8068ed);box-shadow:0 8px 20px #477be733}.btn.secondary{background:#1b2943;border:1px solid #344665;box-shadow:none}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#54283b;border:1px solid #8a405b;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions .btn{flex:1}
+.field{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #30415f;background:#0b1426;color:var(--txt);outline:none;margin:7px 0 12px}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4ca8ff20}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.appitem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #263653}.appitem:last-child{border:0}.appicon{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#294e83,#6a55a9);display:grid;place-items:center;font-size:19px;flex:none}.appitem small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#253650;color:#a9c8f6;white-space:nowrap}.tag.warn{color:var(--amber);background:#4a3925}.tag.ok{color:var(--green);background:#1b443b}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#0a1120ed;backdrop-filter:blur(20px);border-top:1px solid #263653;z-index:8}.nav button{background:transparent;color:#8294b5;font-size:10px;padding:7px 2px;border-radius:12px}.nav button span{display:block;font-size:19px;margin-bottom:4px}.nav button.active{color:#80c7ff;background:#1a2b49}
+.check{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #263653}.check input{accent-color:#6d91ff;width:18px;height:18px;margin-top:2px}.check small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.progress{height:7px;background:#263653;border-radius:10px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--violet));width:0}
+.notice{border:1px solid #69542e;background:#332b1d;color:#f5d69d;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.empty strong{display:block;color:var(--txt);margin-bottom:6px}
+.smallbtn{padding:7px 10px;border-radius:9px;background:#243653;color:#c9d9f6;font-size:11px}
+#splash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#263e7b,#080d1b 65%);display:grid;place-items:center;text-align:center;transition:opacity .5s}.splashlogo{width:82px;height:82px;border-radius:28px;background:linear-gradient(145deg,var(--blue),var(--violet));display:grid;place-items:center;font-size:42px;margin:0 auto 20px;box-shadow:0 0 70px #678bff77;animation:pulse 1.5s infinite alternate}@keyframes pulse{to{transform:scale(1.06);box-shadow:0 0 90px #678bff99}}#splash h1{font-size:34px;margin:0;letter-spacing:2px}#splash p{color:#a6b8d9;font-size:12px;letter-spacing:2px}.loader{width:150px;height:3px;background:#263653;border-radius:5px;margin:25px auto;overflow:hidden}.loader i{display:block;width:45%;height:100%;background:var(--cyan);animation:load 1.1s infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#eaf2ff;color:#10182a;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;z-index:30;display:none;max-width:90%;box-shadow:0 8px 30px #0006}
+@media(min-width:600px){.app{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<div id="splash"><div><div class="splashlogo">✦</div><h1>PERMIX</h1><p>CONTROL DE PERMISOS · V1.1</p><div class="loader"><i></i></div><small style="color:#8296bd">Preparando tu espacio...</small></div></div>
+<div class="app">
+<header><div class="brand"><div class="logo">✦</div><div>PermiX <span class="version">V1.1</span></div></div><button class="smallbtn" onclick="showPage('settings')">⚙</button></header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">Tu centro de control</div><h1>Permisos bajo<br><span style="background:linear-gradient(90deg,#62c8ff,#a58bff);-webkit-background-clip:text;color:transparent">tu decisión.</span></h1><p>Organiza aplicaciones y crea sesiones para revisar sus permisos desde un solo lugar.</p></div>
+ <div class="stats"><div class="stat"><span>APLICACIONES</span><b id="statApps">0</b><span>En tu lista</span></div><div class="stat"><span>SESIONES</span><b id="statSessions">0</b><span>Registradas</span></div><div class="stat"><span>PERMISOS REVISADOS</span><b id="statPerms">0</b><span>En sesiones</span></div><div class="stat"><span>PENDIENTES</span><b id="statPending">0</b><span>Requieren revisión</span></div></div>
+ <div class="card"><div class="row"><h3>Comienza aquí</h3><span class="tag">V1.1</span></div><p class="muted">Añade una aplicación a tu lista y crea una sesión para organizar los permisos que quieres revisar.</p><div class="actions"><button class="btn" onclick="showPage('apps')">＋ Añadir aplicación</button><button class="btn secondary" onclick="showPage('sessions')">Ver sesiones</button></div></div>
+ <div class="notice">Importante: esta versión HTML organiza las sesiones y guarda tu historial. Para consultar las apps instaladas y abrir permisos reales del sistema se necesita integrar el puente nativo de Android. Ningún permiso se marcará como concedido sin confirmación real.</div>
+</section>
+
+<section id="apps" class="page">
+ <div class="hero"><div class="eyebrow">Biblioteca</div><h1>Mis aplicaciones</h1><p>Agrega las aplicaciones que quieres administrar. También puedes importar las aplicaciones instaladas cuando PermiX esté conectado al módulo Android.</p></div>
+ <div class="card"><div class="row"><h3>Conexión Android</h3><span class="tag" id="bridgeStatus">Solo HTML</span></div><p class="muted" id="bridgeMessage">Abre PermiX dentro de su APK Android integrado para detectar las aplicaciones del teléfono y abrir sus ajustes oficiales.</p><button class="btn secondary" style="width:100%" onclick="importInstalledApps()">↻ Detectar aplicaciones del teléfono</button></div>
+ <div class="card"><h3>Agregar aplicación</h3><label class="muted" for="appName">Nombre de la aplicación</label><input id="appName" class="field" placeholder="Ej. Mi aplicación" maxlength="45"><label class="muted" for="appPackage">Paquete (opcional)</label><input id="appPackage" class="field" placeholder="com.ejemplo.app" maxlength="100"><button class="btn" style="width:100%" onclick="addApp()">＋ Guardar aplicación</button></div>
+ <input id="appSearch" class="field" placeholder="⌕ Buscar en mi lista..." oninput="renderApps()">
+ <div class="card"><div class="row"><h3>Aplicaciones guardadas</h3><span class="tag" id="appCount">0</span></div><div id="appList"></div></div>
+</section>
+
+<section id="sessions" class="page">
+ <div class="hero"><div class="eyebrow">Administrador</div><h1>Sesiones</h1><p>Crea una sesión personalizada para cada aplicación y define cuántos permisos deseas revisar.</p></div>
+ <div class="card"><h3>Nueva sesión</h3><label class="muted">1. Selecciona una aplicación</label><select id="sessionApp" class="field"></select><label class="muted">2. ¿Cuántos permisos quieres gestionar?</label><select id="permissionCount" class="field" onchange="limitChecks()"><option value="1">1 permiso</option><option value="2">2 permisos</option><option value="3" selected>3 permisos</option><option value="5">5 permisos</option><option value="all">Todos los disponibles</option></select><label class="muted">3. Selecciona los permisos</label><div id="permissionChoices"></div><button class="btn" style="width:100%;margin-top:14px" onclick="createSession()">Crear sesión</button></div>
+ <div class="card"><div class="row"><h3>Sesiones guardadas</h3><span class="tag" id="sessionCount">0</span></div><div id="sessionList"></div></div>
+</section>
+
+<section id="history" class="page">
+ <div class="hero"><div class="eyebrow">Actividad</div><h1>Historial</h1><p>Consulta las sesiones creadas y los permisos que has decidido revisar.</p></div>
+ <div class="card"><div class="row"><h3>Registro de actividad</h3><button class="smallbtn" onclick="clearHistory()">Borrar historial</button></div><div id="historyList"></div></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="hero"><div class="eyebrow">Preferencias</div><h1>Configuración</h1><p>Administra tus datos locales y consulta la información de esta versión.</p></div>
+ <div class="card"><h3>Datos de PermiX</h3><p class="muted">Las aplicaciones, sesiones y el historial se guardan localmente en este navegador mediante almacenamiento local.</p><button class="btn secondary" style="width:100%" onclick="exportData()">Exportar mis datos</button><button class="btn danger" style="width:100%;margin-top:9px" onclick="resetData()">Restablecer todos los datos</button></div>
+ <div class="card"><h3>Acerca de PermiX</h3><div class="row"><span class="muted">Versión instalada</span><b>1.1.0</b></div><div class="row" style="margin-top:12px"><span class="muted">Interfaz</span><b>HTML · CSS · JavaScript</b></div><div class="row" style="margin-top:12px"><span class="muted">Compatibilidad</span><b>Web / Android WebView</b></div></div>
+ <div class="notice">El puente nativo esperado se llama <b>PermiXAndroid</b> y expone <code>getInstalledApps()</code> (JSON con name y packageName) y <code>openPermissionSettings(packageName, permissionKey)</code>. La app Android debe implementar estas llamadas con API oficiales, validar el paquete y no conceder permisos en silencio. La consulta real del estado debe añadirse en el módulo Kotlin y mostrarse solo con datos verificados.</div>
+</section>
+</main>
+</div>
+<nav class="nav">
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Inicio</button>
+<button data-page="apps" onclick="showPage('apps')"><span>▦</span>Apps</button>
+<button data-page="sessions" onclick="showPage('sessions')"><span>◷</span>Sesiones</button>
+<button data-page="history" onclick="showPage('history')"><span>▤</span>Historial</button>
+<button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Ajustes</button>
+</nav>
+<div id="toast" class="toast"></div>
+<script>
+const KEY='permix_v1_data';
+const PERMISSIONS=[
+ ['Notificaciones','Permiso de notificaciones de la aplicación.'],
+ ['Mostrar sobre otras aplicaciones','Acceso especial para mostrar ventanas sobre otras apps.'],
+ ['Archivos y contenido multimedia','Acceso a archivos; depende de la versión de Android.'],
+ ['Ubicación','Permiso de ubicación aproximada o precisa.'],
+ ['Micrófono','Acceso al micrófono del dispositivo.'],
+ ['Cámara','Acceso a la cámara del dispositivo.'],
+ ['Contactos','Acceso a la agenda de contactos.'],
+ ['Teléfono','Acceso a funciones e información telefónica.'],
+ ['Bluetooth y dispositivos cercanos','Acceso a dispositivos cercanos, según Android.']
+];
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{apps:[],sessions:[],history:[]}}catch(e){return{apps:[],sessions:[],history:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',2500)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='sessions')renderSessionForm();window.scrollTo(0,0)}
+function addApp(){const name=document.getElementById('appName').value.trim(),pkg=document.getElementById('appPackage').value.trim();if(!name){toast('Escribe el nombre de la aplicación');return}if(data.apps.some(a=>a.name.toLowerCase()===name.toLowerCase())){toast('Esa aplicación ya está en tu lista');return}data.apps.push({id:id(),name,pkg,created:new Date().toISOString()});document.getElementById('appName').value='';document.getElementById('appPackage').value='';save();toast('Aplicación guardada')}
+function deleteApp(appId){if(!confirm('¿Eliminar esta aplicación de tu lista?'))return;data.apps=data.apps.filter(a=>a.id!==appId);save();toast('Aplicación eliminada')}
+function renderApps(){const q=(document.getElementById('appSearch')?.value||'').toLowerCase();const list=data.apps.filter(a=>(a.name+' '+a.pkg).toLowerCase().includes(q));document.getElementById('appCount').textContent=list.length;document.getElementById('appList').innerHTML=list.length?list.map(a=>`<div class="appitem"><div class="appicon">▣</div><div style="min-width:0;flex:1"><b>${esc(a.name)}</b><small>${esc(a.pkg||'Paquete no indicado')}</small></div><button class="smallbtn" onclick="deleteApp('${a.id}')">Eliminar</button></div>`).join(''):'<div class="empty"><strong>No hay aplicaciones</strong>Agrega una aplicación para comenzar.</div>'}
+function renderSessionForm(){const sel=document.getElementById('sessionApp');const previous=sel.value;sel.innerHTML=data.apps.length?data.apps.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join(''):'<option value="">Primero agrega una aplicación</option>';if(data.apps.some(a=>a.id===previous))sel.value=previous;document.getElementById('permissionChoices').innerHTML=PERMISSIONS.map((p,i)=>`<label class="check"><input type="checkbox" value="${i}" onchange="limitChecks()"><span><b>${p[0]}</b><small>${p[1]}</small></span></label>`).join('');limitChecks()}
+function limitChecks(){const count=document.getElementById('permissionCount').value;const boxes=[...document.querySelectorAll('#permissionChoices input')];const max=count==='all'?boxes.length:Number(count);const checked=boxes.filter(b=>b.checked);boxes.forEach(b=>{b.disabled=!b.checked&&checked.length>=max;b.parentElement.style.opacity=b.disabled?'.4':'1'})}
+function createSession(){const app=data.apps.find(a=>a.id===document.getElementById('sessionApp').value);if(!app){toast('Primero agrega una aplicación');return}const chosen=[...document.querySelectorAll('#permissionChoices input:checked')].map(b=>PERMISSIONS[Number(b.value)][0]);if(!chosen.length){toast('Selecciona al menos un permiso');return}const wanted=document.getElementById('permissionCount').value;if(wanted!=='all'&&chosen.length>Number(wanted)){toast('Has seleccionado más permisos de los indicados');return}const s={id:id(),appId:app.id,appName:app.name,permissions:chosen,status:'Pendiente de revisión',created:new Date().toISOString()};data.sessions.unshift(s);data.history.unshift({id:id(),text:`Sesión creada para ${app.name}`,detail:`${chosen.length} permiso(s): ${chosen.join(', ')}`,date:s.created});save();renderSessionForm();toast('Sesión creada correctamente')}
+function renderSessions(){const el=document.getElementById('sessionList');document.getElementById('sessionCount').textContent=data.sessions.length;el.innerHTML=data.sessions.length?data.sessions.map(s=>`<div class="appitem" style="display:block"><div class="row"><b>${esc(s.appName)}</b><span class="tag warn">Pendiente</span></div><small style="color:var(--muted)">${s.permissions.length} permiso(s) · ${new Date(s.created).toLocaleString()}</small><div style="margin:9px 0;color:#b9c9e5;font-size:12px">${s.permissions.map((perm,i)=>`<div class="row" style="padding:6px 0;border-top:1px solid #263653"><span>${esc(perm)}</span><button class="smallbtn" onclick="managePermission('${s.id}',${i})">Gestionar</button></div>`).join('')}</div><div class="actions"><button class="smallbtn" onclick="reviewSession('${s.id}')">Resumen</button><button class="smallbtn" onclick="removeSession('${s.id}')">Eliminar</button></div></div>`).join(''):'<div class="empty"><strong>Todavía no hay sesiones</strong>Crea una desde el formulario de arriba.</div>'}
+function androidBridge(){return window.PermiXAndroid||null}
+function bridgeConnected(){const b=androidBridge();return !!(b&&typeof b.getInstalledApps==='function')}
+function updateBridgeStatus(){const connected=bridgeConnected();const badge=document.getElementById('bridgeStatus');const msg=document.getElementById('bridgeMessage');if(badge){badge.textContent=connected?'Android conectado':'Solo HTML';badge.className=connected?'tag ok':'tag warn'}if(msg)msg.textContent=connected?'PermiX detectó el puente Android. La disponibilidad depende de la versión del sistema y de los permisos declarados.':'Para detectar apps instaladas y abrir permisos reales, instala PermiX como APK con el puente nativo Android.'}
+function importInstalledApps(){const b=androidBridge();if(!b||typeof b.getInstalledApps!=='function'){toast('El puente Android no está conectado. La lista manual sigue disponible.');return}try{const raw=b.getInstalledApps();const apps=JSON.parse(raw);if(!Array.isArray(apps)){toast('Android devolvió una lista no válida');return}let added=0;apps.forEach(x=>{if(!x||!x.packageName||!x.name)return;if(!data.apps.some(a=>a.pkg===x.packageName)){data.apps.push({id:id(),name:String(x.name),pkg:String(x.packageName),source:'android',created:new Date().toISOString()});added++}});save();toast(added?`Se importaron ${added} aplicación(es)`:'No hay aplicaciones nuevas para importar')}catch(e){toast('No se pudo leer la lista de Android')}}
+function permissionKey(label){return ({'Notificaciones':'notifications','Mostrar sobre otras aplicaciones':'overlay','Archivos y contenido multimedia':'files','Ubicación':'location','Micrófono':'microphone','Cámara':'camera','Contactos':'contacts','Teléfono':'phone','Bluetooth y dispositivos cercanos':'nearby_devices'})[label]||'unknown'}
+function managePermission(sid,index){const s=data.sessions.find(x=>x.id===sid);if(!s)return;const label=s.permissions[index];const app=data.apps.find(a=>a.id===s.appId)||{pkg:''};const b=androidBridge();if(!app.pkg){alert('Esta aplicación no tiene un identificador de paquete. Edita o vuelve a agregarla con su paquete Android para abrir sus ajustes.');return}if(!b){alert(`Permiso: ${label}\n\nLa interfaz HTML no puede conceder ni comprobar este permiso. Instala la versión APK con el puente Android para abrir la pantalla oficial correspondiente.`);return}try{if(typeof b.openPermissionSettings==='function'){b.openPermissionSettings(app.pkg,permissionKey(label));data.history.unshift({id:id(),text:`Ajustes abiertos: ${label}`,detail:`Se solicitó abrir los ajustes oficiales para ${s.appName}. El permiso no se marca como concedido desde HTML.`,date:new Date().toISOString()});save();toast('Solicitud enviada a Android')}else{toast('El módulo Android todavía no implementa esta acción')}}catch(e){toast('Android no pudo abrir los ajustes del permiso')}}
+function reviewSession(sid){const s=data.sessions.find(x=>x.id===sid);if(!s)return;alert(`Sesión de ${s.appName}\n\nPermisos seleccionados:\n• ${s.permissions.join('\n• ')}\n\nUsa “Gestionar” junto a cada permiso para abrir los ajustes oficiales cuando el APK Android esté integrado.`);data.history.unshift({id:id(),text:`Sesión revisada: ${s.appName}`,detail:'Se consultó el listado de permisos. No se modificó ningún permiso del sistema.',date:new Date().toISOString()});save()}
+function removeSession(sid){if(!confirm('¿Eliminar esta sesión?'))return;data.sessions=data.sessions.filter(s=>s.id!==sid);save();toast('Sesión eliminada')}
+function renderHistory(){const el=document.getElementById('historyList');el.innerHTML=data.history.length?data.history.map(h=>`<div class="appitem"><div class="appicon">◷</div><div style="flex:1"><b>${esc(h.text)}</b><small>${esc(h.detail||'')}<br>${new Date(h.date).toLocaleString()}</small></div></div>`).join(''):'<div class="empty"><strong>Sin actividad todavía</strong>Tu actividad aparecerá aquí.</div>'}
+function clearHistory(){if(!data.history.length){toast('El historial ya está vacío');return}if(confirm('¿Borrar todo el historial?')){data.history=[];save();toast('Historial borrado')}}
+function renderStats(){document.getElementById('statApps').textContent=data.apps.length;document.getElementById('statSessions').textContent=data.sessions.length;document.getElementById('statPerms').textContent=data.sessions.reduce((n,s)=>n+s.permissions.length,0);document.getElementById('statPending').textContent=data.sessions.reduce((n,s)=>n+s.permissions.length,0)}
+function renderAll(){renderApps();renderSessions();renderHistory();renderStats()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){const blob=new Blob([JSON.stringify({product:'PermiX',version:'1.0.0',...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='permix-backup.json';a.click();URL.revokeObjectURL(url);toast('Copia de seguridad preparada')}
+function resetData(){if(!confirm('Esto eliminará aplicaciones, sesiones e historial guardados. ¿Continuar?'))return;data={apps:[],sessions:[],history:[]};save();toast('Datos restablecidos')}
+renderAll();renderSessionForm();updateBridgeStatus();window.addEventListener("focus",updateBridgeStatus);
+setTimeout(()=>{const s=document.getElementById('splash');s.style.opacity='0';setTimeout(()=>s.remove(),550)},1700);
+</script>
+</body>
+</html>
